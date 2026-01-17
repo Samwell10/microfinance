@@ -500,7 +500,7 @@ const SideNav = ({ ...others }: SideNavProps) => {
         />
       </ConfigProvider>
       <Divider 
-        style={{
+        style={{  
           borderColor:"#E2E8F0"
         }}
       />

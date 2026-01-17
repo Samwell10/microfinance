@@ -15,7 +15,9 @@ const StatCard: React.FC<StatCardProps> = (props) => {
         <Card
             style={{
                 backgroundColor: props.color,
-                width:300,
+                // width: "100%",
+                // maxWidth: "300px", // Prevent card from being too wide
+                // minWidth: "220px", 
                 borderRadius: "16px",
             }}
         >

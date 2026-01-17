@@ -144,26 +144,7 @@ const Task = () => {
                 title: 'Created By',
                 dataIndex: 'createdBy',
                 key: 'createdBy',
-            },
-            {
-            title: 'Action',
-            key: 'action',
-            render: (_, record) => (
-                <Dropdown menu={{ items }}>
-                <Button style={{
-                    backgroundColor: 'transparent',
-                    border:"1px solid #C4C4C4",
-                    fontSize: "13px",
-                    fontWeight:"500",
-                    color:"#9BA6BC"
-                    }}
-                    onClick={(e) => e.preventDefault()}
-                >
-                    Action <MdTouchApp color="#000000" />
-                </Button>
-                </Dropdown>
-            ),
-            },
+            }
         ];
     return ( 
         <>

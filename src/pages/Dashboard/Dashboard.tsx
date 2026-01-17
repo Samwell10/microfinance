@@ -69,6 +69,7 @@ const ACTIVITY_DATA = [
   ];
 const Dashboard = () => {
     const isMobile = useMediaQuery({ maxWidth: 769 });
+    const isTablet = useMediaQuery({ maxWidth: 992 });
     const stylesContext = useStylesContext();
     const [collapsed, setCollapsed] = useState(true);
     const [navFill, setNavFill] = useState(false);
@@ -89,15 +90,21 @@ const Dashboard = () => {
     return ( 
         <div>
           <Flex
-            gap={24}
+            gap={20}
+            vertical={isTablet}
           >
             <Col xs={24} lg={18} >
               <Row {...stylesContext?.rowProps}>
                 <Col xs={24} md={24}>
-                  <Flex gap={20} className="stat"  style={{
-                     overflow:"scroll"
-                  }}>
-                    <Col xs={24} lg={6}>
+                  <Flex 
+                    gap={20} 
+                    className="stat" 
+                    style={{
+                      overflow: "scroll",
+                      paddingBottom: "8px"
+                    }}
+                  >
+                    <Col xs={20} sm={12} md={12} lg={10}>
                         <StatCard 
                             name="Active Customers"
                             value={7265}
@@ -105,39 +112,43 @@ const Dashboard = () => {
                             color="#EDEEFC"
                         />
                     </Col>
-                    <Col xs={24} lg={6}>
+                    <Col xs={20} sm={12} md={12} lg={10}>
                         <StatCard
-                        name="Active Saving"
-                        value={36}
-                        staus="+6.01%"
-                        color="#E6F1FD"
+                            name="Active Saving"
+                            value={36}
+                            staus="+6.01%"
+                            color="#E6F1FD"
                         />
                     </Col>
-                    <Col xs={24} lg={6}>
+                    <Col xs={20} sm={12} md={12} lg={10}>
                         <StatCard
-                        name="Loans Pending Approval"
-                        value={15}
-                        staus="+11.01%"
-                        color="#EDEEFC"
+                            name="Loans Pending Approval"
+                            value={15}
+                            staus="+11.01%"
+                            color="#EDEEFC"
                         />
                     </Col>
-                    <Col xs={24} lg={6}>
+                    <Col xs={20} sm={12} md={12} lg={10}>
                         <StatCard
-                        name="Loans Due Today"
-                        value={2}
-                        staus="+15.05%"
-                        color="#E6F1FD"
-                        
+                            name="Loans Due Today"
+                            value={2}
+                            staus="+15.05%"
+                            color="#E6F1FD"
                         />
                     </Col>
                   </Flex>
                 </Col>
-                <Flex style={{
+                <Flex 
+                  style={{
                     width:"100%",
                     marginTop:"28px"
-                }} gap={14}>
+                  }} 
+                  gap={14}
+                  align="baseline"
+                  vertical={isMobile}
+                >
                     <Col xs={24} lg={18}>
-                    <WeeklyActivityCard data={ACTIVITY_DATA} />
+                      <WeeklyActivityCard data={ACTIVITY_DATA} />
                     </Col>
                     <Col xs={24} lg={6}>
                         <Card>
@@ -227,22 +238,29 @@ const Dashboard = () => {
                     </Col>
                 </Flex>
 
-                <Flex style={{
+                <Flex 
+                  style={{
                     width:"100%",
                     marginTop:"28px"
-                }} justify="space-between" gap={14}>
-                    <Col xs={24} lg={12}>
+                  }} 
+                  justify="space-between" 
+                  gap={isMobile ? 12 : isTablet ? 14 : 16}
+                  vertical={isMobile}
+                >
+                    <Col xs={24} md={12}>
                         <PieChart data={PIE_DATA} />
                     </Col>
-                    <Col xs={24} lg={12}>
+                    <Col xs={24} md={12}>
                         <Card
                             style={{
-                                height:"330px"
+                                height: isMobile ? "280px" : "330px"
                             }}
                         >
                             <Flex 
                                 align="center"
                                 justify="space-between"
+                                wrap={isMobile ? "wrap" : "nowrap"}
+                                gap={isMobile ? 12 : 0}
                             >
                                 <Typography.Title
                                     level={5}
@@ -270,13 +288,13 @@ const Dashboard = () => {
                                 align="center"
                                 gap={0}
                                 style={{
-                                    marginTop:"65px",
+                                    marginTop: isMobile ? "45px" : "65px",
                                 }}
                             >
                                 <h1 
                                     style={{
                                         fontFamily: "Inter",
-                                        fontSize:"50px"
+                                        fontSize: isMobile ? "40px" : "50px"
                                     }}
                                 >
                                     <CountUp end={17870}/>
@@ -294,17 +312,9 @@ const Dashboard = () => {
                         </Card>
                     </Col>
                 </Flex>
-               
-                {/* <Col span={24}>
-                  <TasksListCard
-                    data={tasksListData}
-                    error={tasksListError}
-                    loading={tasksListLoading}
-                  />
-                </Col> */}
               </Row>
             </Col>
-            <Col md={24} lg={6}>
+            <Col xs={24} lg={6}> 
                 <Card>
                     <Col
                         style={{
@@ -485,7 +495,7 @@ const Dashboard = () => {
                                     </Image>
 
                                 </Col>
-                                <Col>
+                                <Col flex="1">
                                     <Typography.Text
                                         style={{
                                             fontSize: "14px",
@@ -518,7 +528,7 @@ const Dashboard = () => {
                                     >
                                     </Image>
                                 </Col>
-                                <Col>
+                                <Col flex="1">
                                     <Typography.Text
                                         style={{
                                             fontSize: "14px",
@@ -551,7 +561,7 @@ const Dashboard = () => {
                                     >
                                     </Image>
                                 </Col>
-                                <Col>
+                                <Col flex="1">
                                     <Typography.Text
                                         style={{
                                             fontSize: "14px",
@@ -573,9 +583,7 @@ const Dashboard = () => {
                                 align="center"
                                 gap={15}
                             >
-                              <Col
-                                   
-                                >
+                              <Col>
                                     <Image
                                         src={customer4}
                                         style={{
@@ -584,11 +592,9 @@ const Dashboard = () => {
                                             borderRadius: "50%"
                                         }}
                                     >
-
                                     </Image>
-
                                 </Col>
-                                <Col>
+                                <Col flex="1">
                                     <Typography.Text
                                         style={{
                                             fontSize: "14px",
@@ -637,6 +643,7 @@ const Dashboard = () => {
                                     align="center"
                                     justify="space-between"
                                     gap={15}
+                                    style={{ width: "100%" }}
                                 >
                                     <Col>
                                         <Typography.Text
@@ -680,7 +687,7 @@ const Dashboard = () => {
                                 <Flex
                                     align="center"
                                     justify="space-between"
-                                    //gap={15}
+                                    style={{ width: "100%" }}
                                 >
                                  <Col>
                                     <Typography.Text
@@ -710,8 +717,7 @@ const Dashboard = () => {
                                 align="center"
                                 gap={15}
                             >
-                                <Col
-                                >
+                                <Col>
                                     <Image
                                         src={customer3}
                                         style={{
@@ -726,6 +732,7 @@ const Dashboard = () => {
                                     align="center"
                                     justify="space-between"
                                     gap={15}
+                                    style={{ width: "100%" }}
                                 >
                                   <Col>
                                     <Typography.Text
@@ -756,8 +763,7 @@ const Dashboard = () => {
                                 align="center"
                                 gap={15}
                             >
-                                <Col
-                                >
+                                <Col>
                                    <Image
                                         src={customer4}
                                         style={{
@@ -772,6 +778,7 @@ const Dashboard = () => {
                                     align="center"
                                     justify="space-between"
                                     gap={15}
+                                    style={{ width: "100%" }}
                                 >
                                     <Col>
                                     <Typography.Text

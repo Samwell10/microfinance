@@ -53,7 +53,7 @@ export const Management = () => {
                 </Button>
             </div>
 
-            <Row gutter={24}>
+            <Row gutter={150}>
                 <Col span={16}>
                     {/* Organization details form */}
                     <div className="form-section">
@@ -139,9 +139,9 @@ export const Management = () => {
                     </div>
                 </Col>
 
-                <Col span={8}>
+                <Col span={8} className=" flex justify-center">
                     {/* Logo Upload Section */}
-                    <div className="logo-section" style={{ border: '1px solid #e8e8e8', borderRadius: '8px', padding: '16px', textAlign: 'center' }}>
+                    <div className="logo-section" style={{ border: '1px solid #e8e8e8', borderRadius: '8px', padding: '16px', textAlign: 'center', width: '60%', height: '30%'}}>
                         <div className="logo-container" style={{ marginBottom: '16px', position: 'relative' }}>
                             {logoUrl && (
                                 <div style={{ position: 'relative', display: 'inline-block' }}>
